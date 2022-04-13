@@ -73,6 +73,15 @@ Welcome to the starcloud wiki!
 
 
 ### 3.服务流程跑通步骤
+- 关于分布式事务的处理可以放在最后，先注释掉activity-service和resource-service中seata的pom引入及yml配置文件
+
+中的注释。因为我对这个分布式Seata的配置感到贼麻烦，感觉有点乱七八糟的，虽然最后也通了。我大体说一下我是怎么处理的。
+
+先是那个undo_log，这个是Seata提供分布式事务数据回滚的必要的一个表，在各个数据库中要创建这个表，再就是Seata的配置，
+
+除了解压的文件中的配置还有一些加压包里没有的配置，需要去网上找，我用的是1.3.0，我也不知道什么鬼，下载的包里面竟然
+
+没有对应配置，最后是通过批处理命令来注册了各种配置到nacos。感觉Seata官网入门讲解比Nacos和Sentinel要混乱。
 
 - mysql，项目中用到的数据sql会在common-service中提供文件，需要自行创建库如下，nacos:这个官网提供建表sql,
 
